@@ -1,5 +1,7 @@
 type Env = { ASSETS: { fetch: (request: Request) => Promise<Response> } };
-const routes = new Set(['/', '/en/', '/privacy/', '/terms/', '/cookies/', '/en/privacy/', '/en/terms/', '/en/cookies/']);
+import { topicSlugs } from './client/src/lib/topics';
+const topicRoutes = topicSlugs.flatMap((s) => [`/${s}/`, `/en/${s}/`]);
+const routes = new Set(['/', '/en/', '/privacy/', '/terms/', '/cookies/', '/en/privacy/', '/en/terms/', '/en/cookies/', ...topicRoutes]);
 export default { async fetch(request: Request, env: Env): Promise<Response> {
  const url = new URL(request.url);
  if ((url.hostname === 'limbototower.com' || url.hostname === 'www.limbototower.com') && (url.protocol !== 'https:' || url.hostname !== 'limbototower.com')) { url.protocol = 'https:'; url.hostname = 'limbototower.com'; return Response.redirect(url.toString(),301); }

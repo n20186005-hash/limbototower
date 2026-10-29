@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { copy, govTourismUrl, mapHref, siteName, siteUrl, type Locale } from "@/lib/siteContent";
+import { topicGroups, topics, type TopicGroup } from "@/lib/topics";
 
 const guideIdentity = "/assets/icon-512.png";
 const mark = "/assets/icon-192.png";
@@ -133,6 +134,29 @@ export default function Home({ locale, onLocaleToggle }: HomeProps) {
           <div className="section-rail"><span>{t.nearbyKicker}</span><div /></div>
           <div className="nearby-head"><div><p className="section-kicker">{t.nearbyKicker}</p><h2>{t.nearbyTitle}</h2></div><div className="utility-icons" aria-hidden="true"><Utensils /><Fuel /><Wifi /></div></div>
           <div className="nearby-list">{t.nearby.map((item, index) => <article key={item.title}><span>0{index + 1}</span><div><h3>{item.title}</h3><p>{item.body}</p></div><ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" /></article>)}</div>
+        </section>
+
+        <section id="topics" className="content-section content-section--topics">
+          <div className="section-rail"><span>{locale === "id" ? "Panduan" : "Guides"}</span><div /></div>
+          <div className="section-heading">
+            <div><p className="section-kicker">{locale === "id" ? "Panduan topik" : "Topic guides"}</p><h2>{locale === "id" ? "Panduan mendalam seputar menara" : "In-depth guides around the tower"}</h2></div>
+            <p>{locale === "id" ? "Pilih topik menurut kebutuhan: sejarah, kunjungan, transportasi, kuliner, wisata sekitar, dan itinerary." : "Pick a topic by need: history, visiting, transport, food, nearby attractions and itineraries."}</p>
+          </div>
+          <div className="topics-hub">
+            {(Object.keys(topicGroups) as TopicGroup[]).map((groupKey) => {
+              const labels = topicGroups[groupKey];
+              const groupTopics = topics.filter((item) => item.group === groupKey).slice(0, 4);
+              return (
+                <div className="topics-hub__group" key={groupKey}>
+                  <h3>{labels[locale].title}</h3>
+                  <ul>{groupTopics.map((item) => {
+                    const href = locale === "id" ? `/${item.slug}/` : `/en/${item.slug}/`;
+                    return <li key={item.slug}><a href={href}>{item[locale].h1}</a></li>;
+                  })}</ul>
+                </div>
+              );
+            })}
+          </div>
         </section>
 
         <section id="map" className="content-section content-section--map">
