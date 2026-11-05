@@ -86,8 +86,8 @@ export default function Home({ locale, onLocaleToggle }: HomeProps) {
               <p className="body-large">{t.introBody}</p>
               <div className="source-note"><Compass size={19} /><p>{t.introNote} <a href={mapHref} target="_blank" rel="noreferrer">{t.sourceLink} <ArrowUpRight size={13} /></a></p></div>
             </div>
-            <div className="intro-layout__visual" aria-hidden="true">
-
+            <div className="intro-layout__visual">
+              <img src={guideIdentity} alt={locale === "id" ? "Menara Keagungan Limboto diterangi lampu pada malam hari" : "Menara Keagungan Limboto illuminated at night"} loading="lazy" />
               <div className="intro-layout__visual-word">LIMBOTO<br />GORONTALO</div>
             </div>
           </div>
