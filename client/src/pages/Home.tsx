@@ -8,7 +8,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { copy, govTourismUrl, mapHref, siteName, siteUrl, type Locale } from "@/lib/siteContent";
 import { topicGroups, topics, type TopicGroup } from "@/lib/topics";
 
-const guideIdentity = "/assets/icon-512.png";
+const guideIdentity = "/assets/menara-keagungan-limboto.webp";
 const mark = "/assets/icon-192.png";
 const seal = "/assets/icon-192.png";
 
@@ -66,8 +66,8 @@ export default function Home({ locale, onLocaleToggle }: HomeProps) {
             </div>
           </div>
           <figure className="hero__photo reveal reveal--late">
-            <img src={guideIdentity} alt="" />
-            <figcaption>{t.photoCredit}</figcaption>
+            <img src={guideIdentity} alt={locale === "id" ? "Foto Menara Keagungan Limboto pada malam hari" : "Night photograph of Menara Keagungan Limboto"} />
+            <figcaption>{t.photoCredit} <a href="https://commons.wikimedia.org/wiki/File:Menara_Keagungan_Limboto.jpg" target="_blank" rel="noreferrer">Wikimedia Commons</a></figcaption>
             <div className="hero__photo-badge"><MapPin size={16} /><span>{locale === "id" ? "Kayubulan · Limboto" : "Kayubulan · Limboto"}</span></div>
           </figure>
           <aside className="hero__facts" aria-label={locale === "id" ? "Ringkasan tempat" : "Place snapshot"}>
