@@ -246,7 +246,7 @@ export const copy={
       }
     ],
     "footerTitle": "Menara Keagungan Limboto Guide",
-    "footerStatement": "Situs ini adalah proyek panduan pengunjung independen dan nirlaba; situs ini tidak berafiliasi dengan lembaga pemerintah atau pengelola resmi mana pun.",
+    "footerStatement": "Situs ini adalah proyek panduan pengunjung independen; situs ini tidak berafiliasi dengan lembaga pemerintah atau pengelola resmi mana pun.",
     "footerSources": "Sumber: snapshot Google Maps 19 Oktober 2026, berita Pemerintah Kabupaten Gorontalo dan profil DPMPTSP Provinsi Gorontalo. Tautan sumber tersedia di atas.",
     "footerPhoto": "Ilustrasi merupakan identitas panduan, bukan dokumentasi kondisi lokasi.",
     "privacy": "Kebijakan Privasi",
@@ -503,7 +503,7 @@ export const copy={
       }
     ],
     "footerTitle": "Menara Keagungan Limboto Guide",
-    "footerStatement": "This is an independent, nonprofit visitor-information project. It is not affiliated with any government body or official operator.",
+    "footerStatement": "This is an independent visitor-information project. It is not affiliated with any government body or official operator.",
     "footerSources": "Sources: Google Maps snapshot dated 19 October 2026, Gorontalo Regency news and the Gorontalo Province DPMPTSP profile. Source links appear above.",
     "footerPhoto": "Illustrations identify the guide and do not document current site conditions.",
     "privacy": "Privacy Policy",
